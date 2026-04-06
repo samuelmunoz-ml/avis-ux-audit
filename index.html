@@ -1,0 +1,1400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Avis UX/UI Audit — Monstarlab Americas · April 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<style>
+  /* ── Monstarlab Design System Tokens ──────────────────────── */
+  :root {
+    /* ML Brand */
+    --deep-blue-800: #000F1E;
+    --deep-blue-700: #0A1729;
+    --deep-blue-600: #0D1E35;
+    --deep-blue-500: #1A2C47;
+    --yellow-500:    #FFFF00;
+    --yellow-600:    #E6E600;
+    /* ML Greys */
+    --grey-100: #F7F7F6;
+    --grey-200: #EFF0F0;
+    --grey-300: #DAD9D6;
+    --grey-400: #CACAC8;
+    --grey-500: #B7B8B9;
+    --grey-600: #939598;
+    --grey-700: #6E7073;
+    --grey-800: #464A4D;
+    --grey-900: #2A2D30;
+    /* ML Blue */
+    --blue-600: #234474;
+    --blue-800: #1A2D45;
+    /* ML Semantic */
+    --background:        #FFFFFF;
+    --foreground:        #000F1E;
+    --muted-foreground:  #464A4D;
+    --border:            #DAD9D6;
+    /* ML Radii */
+    --radius-s:    4px;
+    --radius-m:    8px;
+    --radius-l:    12px;
+    --radius-pill: 999px;
+    /* ML Font */
+    --font-primary: 'DM Sans', sans-serif;
+    /* Avis audit severity (semantic status colors) */
+    --red:         #CC0000;
+    --critical:    #C62828;
+    --high:        #E65100;
+    --medium:      #F9A825;
+    --critical-bg: #FFEBEE;
+    --high-bg:     #FFF3E0;
+    --medium-bg:   #FFFDE7;
+    /* Aliases for legacy selectors */
+    --black:    var(--deep-blue-800);
+    --white:    #FFFFFF;
+    --gray-100: var(--grey-100);
+    --gray-200: var(--border);
+    --gray-400: var(--grey-500);
+    --gray-600: var(--grey-600);
+    --gray-700: var(--grey-700);
+    --gray-800: var(--muted-foreground);
+    --blue:     var(--blue-600);
+    --green:    #2E7D32;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: var(--font-primary); background: var(--grey-100); color: var(--foreground); line-height: 1.6; }
+
+  /* ── NAV ──────────────────────────────────────────────────── */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: var(--deep-blue-800);
+    border-bottom: 3px solid var(--yellow-500);
+    padding: 0 40px; display: flex; align-items: center; justify-content: space-between;
+    height: 60px;
+  }
+  .nav-brand { color: var(--white); font-weight: 700; font-size: 14px; letter-spacing: 0.3px; display: flex; align-items: center; gap: 12px; }
+  .nav-brand span.tag {
+    background: var(--yellow-500); color: var(--deep-blue-800);
+    font-size: 10px; padding: 3px 10px; border-radius: var(--radius-s);
+    letter-spacing: 1.5px; text-transform: uppercase; font-weight: 700;
+  }
+  .nav-links { display: flex; gap: 4px; }
+  .nav-links a {
+    color: var(--grey-500); text-decoration: none; font-size: 13px;
+    padding: 6px 12px; border-radius: var(--radius-s); transition: all 0.15s;
+  }
+  .nav-links a:hover { color: var(--white); background: var(--deep-blue-600); }
+
+  /* ── HERO ─────────────────────────────────────────────────── */
+  .hero {
+    background: var(--deep-blue-800);
+    padding: 80px 40px 64px; text-align: center; position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: ''; position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 65% 40%, rgba(35,68,116,0.5) 0%, transparent 65%);
+    pointer-events: none;
+  }
+  .hero-eyebrow {
+    color: var(--yellow-500); font-size: 11px; font-weight: 700;
+    letter-spacing: 3px; text-transform: uppercase; margin-bottom: 16px;
+  }
+  .hero h1 {
+    color: var(--white); font-size: clamp(32px, 5vw, 56px);
+    font-weight: 700; line-height: 1.15; margin-bottom: 16px;
+  }
+  .hero h1 span { color: var(--red); }
+  .hero-sub { color: var(--grey-500); font-size: 16px; font-weight: 400; max-width: 600px; margin: 0 auto 48px; line-height: 1.6; }
+  .hero-stats { display: flex; justify-content: center; gap: 2px; flex-wrap: wrap; position: relative; z-index: 1; }
+  .hero-stat {
+    background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.09);
+    padding: 24px 36px; text-align: center; min-width: 160px;
+  }
+  .hero-stat:first-child { border-radius: var(--radius-m) 0 0 var(--radius-m); }
+  .hero-stat:last-child  { border-radius: 0 var(--radius-m) var(--radius-m) 0; }
+  .hero-stat-num { font-size: 42px; font-weight: 700; color: var(--white); line-height: 1; }
+  .hero-stat-num.red { color: var(--red); }
+  .hero-stat-label { font-size: 11px; color: var(--grey-600); text-transform: uppercase; letter-spacing: 1.5px; margin-top: 6px; font-weight: 500; }
+  .hero-meta { color: var(--grey-700); font-size: 12px; margin-top: 32px; letter-spacing: 1px; text-transform: uppercase; }
+
+  /* ── SECTION SCAFFOLDING ──────────────────────────────────── */
+  .section { padding: 72px 40px; max-width: 1200px; margin: 0 auto; }
+  .section-header { margin-bottom: 48px; }
+  .section-eyebrow {
+    font-size: 11px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase;
+    color: var(--blue-600); margin-bottom: 10px;
+  }
+  .section-title { font-size: clamp(24px, 3vw, 36px); font-weight: 700; color: var(--foreground); line-height: 1.2; }
+  .section-desc { color: var(--grey-600); font-size: 16px; margin-top: 12px; max-width: 700px; line-height: 1.7; }
+  hr.divider { border: none; border-top: 1px solid var(--border); margin: 0; }
+
+  /* EXECUTIVE SUMMARY */
+  .exec-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: start; }
+  .exec-text p { color: var(--grey-700); font-size: 16px; line-height: 1.8; margin-bottom: 16px; }
+  .exec-text p:last-child { margin-bottom: 0; }
+  .exec-callout {
+    background: var(--deep-blue-800); color: var(--white);
+    border-radius: var(--radius-l); padding: 32px; border-left: 4px solid var(--yellow-500);
+  }
+  .exec-callout h3 { font-size: 11px; text-transform: uppercase; letter-spacing: 2px; color: var(--yellow-500); margin-bottom: 20px; font-weight: 700; }
+  .exec-callout-item { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 16px; padding-bottom: 16px; border-bottom: 1px solid rgba(255,255,255,0.08); }
+  .exec-callout-item:last-child { margin-bottom: 0; padding-bottom: 0; border-bottom: none; }
+  .exec-icon { font-size: 20px; flex-shrink: 0; margin-top: 2px; }
+  .exec-callout-item p { font-size: 14px; color: var(--grey-400); line-height: 1.6; }
+  .exec-callout-item p strong { color: var(--white); }
+
+  /* ── SCORE SECTION ────────────────────────────────────────── */
+  .scores-bg { background: var(--white); padding: 72px 0; }
+  .scores-inner { max-width: 1200px; margin: 0 auto; padding: 0 40px; }
+  .scores-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; margin-top: 48px; }
+  .score-cards { display: flex; flex-direction: column; gap: 12px; }
+  .score-card {
+    background: var(--grey-100); border-radius: var(--radius-m);
+    padding: 16px 20px; display: flex; align-items: center; gap: 16px;
+    border: 1px solid var(--border);
+  }
+  .score-label { flex: 1; font-size: 14px; font-weight: 500; color: var(--foreground); }
+  .score-bar-wrap { flex: 2; }
+  .score-bar-track { background: var(--border); border-radius: var(--radius-pill); height: 8px; position: relative; }
+  .score-bar-fill { height: 8px; border-radius: var(--radius-pill); transition: width 1s; }
+  .score-bar-industry { position: absolute; top: -4px; width: 2px; height: 16px; background: var(--blue-600); border-radius: 1px; }
+  .score-nums { display: flex; align-items: baseline; gap: 4px; min-width: 90px; justify-content: flex-end; }
+  .score-val { font-size: 22px; font-weight: 700; }
+  .score-total { font-size: 13px; color: var(--grey-500); }
+  .score-delta { font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: var(--radius-pill); background: var(--critical-bg); color: var(--critical); }
+  .chart-wrap { position: relative; height: 380px; }
+  .chart-legend { display: flex; gap: 24px; justify-content: center; margin-top: 16px; font-size: 12px; color: var(--grey-600); }
+  .chart-legend-dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; margin-right: 5px; vertical-align: middle; }
+
+  /* ── FINDINGS OVERVIEW ────────────────────────────────────── */
+  .findings-bg { background: var(--grey-100); padding: 72px 0; }
+  .findings-inner { max-width: 1200px; margin: 0 auto; padding: 0 40px; }
+  .findings-top { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; margin-top: 48px; }
+  .findings-chart-wrap { height: 320px; position: relative; }
+  .severity-totals { display: flex; flex-direction: column; gap: 16px; }
+  .sev-row { display: flex; align-items: center; gap: 16px; padding: 18px 24px; border-radius: var(--radius-m); }
+  .sev-row.critical { background: var(--critical-bg); border-left: 4px solid var(--critical); }
+  .sev-row.high     { background: var(--high-bg);     border-left: 4px solid var(--high); }
+  .sev-row.medium   { background: var(--medium-bg);   border-left: 4px solid var(--medium); }
+  .sev-count { font-size: 36px; font-weight: 700; min-width: 60px; }
+  .sev-row.critical .sev-count { color: var(--critical); }
+  .sev-row.high .sev-count     { color: var(--high); }
+  .sev-row.medium .sev-count   { color: #c8a000; }
+  .sev-info h4 { font-size: 15px; font-weight: 600; margin-bottom: 2px; }
+  .sev-info p  { font-size: 13px; color: var(--grey-600); }
+
+  /* ── CATEGORY TABLE ───────────────────────────────────────── */
+  .cat-table { width: 100%; border-collapse: collapse; margin-top: 40px; background: var(--white); border-radius: var(--radius-l); overflow: hidden; box-shadow: 0 2px 12px rgba(0,15,30,0.07); }
+  .cat-table th { background: var(--deep-blue-800); color: var(--white); font-size: 11px; text-transform: uppercase; letter-spacing: 1.5px; padding: 14px 20px; text-align: left; font-weight: 600; }
+  .cat-table th:not(:first-child) { text-align: center; }
+  .cat-table td { padding: 16px 20px; border-bottom: 1px solid var(--border); font-size: 14px; vertical-align: middle; }
+  .cat-table tr:last-child td { border-bottom: none; font-weight: 600; background: var(--grey-100); }
+  .cat-table td:not(:first-child) { text-align: center; font-weight: 600; }
+  .badge { display: inline-block; padding: 4px 12px; border-radius: var(--radius-pill); font-size: 12px; font-weight: 600; }
+  .badge.critical { background: var(--critical-bg); color: var(--critical); }
+  .badge.high     { background: var(--high-bg);     color: var(--high); }
+  .badge.medium   { background: var(--medium-bg);   color: #c8a000; }
+  .badge.total    { background: var(--grey-200);     color: var(--grey-800); }
+  .cat-name { font-weight: 600; color: var(--foreground); }
+  .cat-icon { margin-right: 8px; }
+
+  /* ── FINDINGS DETAIL ──────────────────────────────────────── */
+  .findings-detail-bg { background: var(--white); padding: 72px 0; }
+  .findings-detail-inner { max-width: 1200px; margin: 0 auto; padding: 0 40px; }
+  .dim-section { margin-bottom: 56px; }
+  .dim-header { display: flex; align-items: center; gap: 16px; margin-bottom: 28px; padding-bottom: 16px; border-bottom: 2px solid var(--border); }
+  .dim-icon { font-size: 26px; }
+  .dim-title { font-size: 20px; font-weight: 700; color: var(--foreground); }
+  .dim-count { font-size: 13px; color: var(--grey-600); margin-top: 2px; }
+  .finding-card {
+    border-radius: var(--radius-m); margin-bottom: 10px; overflow: hidden;
+    border: 1px solid var(--border); background: var(--grey-100);
+    transition: box-shadow 0.2s, transform 0.15s;
+  }
+  .finding-card:hover { box-shadow: 0 4px 16px rgba(0,15,30,0.08); transform: translateY(-1px); }
+  .finding-header {
+    display: flex; align-items: center; gap: 14px; padding: 16px 20px;
+    cursor: pointer; user-select: none;
+  }
+  .finding-id    { font-size: 11px; font-weight: 600; color: var(--grey-500); letter-spacing: 1px; min-width: 52px; font-family: monospace; }
+  .finding-title { flex: 1; font-size: 15px; font-weight: 600; color: var(--foreground); }
+  .finding-toggle { font-size: 18px; color: var(--grey-500); transition: transform 0.2s; }
+  .finding-card.open .finding-toggle { transform: rotate(180deg); }
+  .finding-card.critical { border-left: 4px solid var(--critical); }
+  .finding-card.high     { border-left: 4px solid var(--high); }
+  .finding-card.medium   { border-left: 4px solid var(--medium); }
+  .finding-body { display: none; padding: 0 20px 20px; }
+  .finding-card.open .finding-body { display: block; }
+  .finding-row { margin-bottom: 14px; }
+  .finding-row-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 2px; color: var(--grey-500); margin-bottom: 4px; }
+  .finding-row-text  { font-size: 14px; color: var(--grey-700); line-height: 1.7; }
+  .impact-chip {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--high-bg); color: var(--high);
+    border-radius: var(--radius-s); padding: 6px 12px; font-size: 13px; font-weight: 600; margin-bottom: 12px;
+  }
+  .rec-box {
+    background: #E8F5EC; border: 1px solid #A7D7A9;
+    border-radius: var(--radius-m); padding: 14px 16px;
+    font-size: 14px; color: #1A3D1C; line-height: 1.7;
+  }
+  .rec-box::before { content: '→ '; font-weight: 700; }
+
+  /* ── ROADMAP ──────────────────────────────────────────────── */
+  .roadmap-bg { background: var(--deep-blue-800); padding: 72px 0; }
+  .roadmap-inner { max-width: 1200px; margin: 0 auto; padding: 0 40px; }
+  .roadmap-inner .section-title   { color: var(--white); }
+  .roadmap-inner .section-desc    { color: var(--grey-600); }
+  .roadmap-inner .section-eyebrow { color: var(--yellow-500); letter-spacing: 3px; }
+  .phases { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 48px; }
+  .phase-card {
+    border-radius: var(--radius-l); padding: 32px;
+    border: 1px solid rgba(255,255,255,0.07);
+    background: var(--deep-blue-700);
+    position: relative; overflow: hidden;
+  }
+  .phase-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; }
+  .phase-card.p1::before { background: #40B761; }
+  .phase-card.p2::before { background: var(--high); }
+  .phase-card.p3::before { background: var(--yellow-500); }
+  .phase-num { font-size: 11px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; margin-bottom: 8px; }
+  .phase-card.p1 .phase-num { color: #40B761; }
+  .phase-card.p2 .phase-num { color: var(--high); }
+  .phase-card.p3 .phase-num { color: var(--yellow-500); }
+  .phase-title    { font-size: 20px; font-weight: 700; color: var(--white); margin-bottom: 4px; }
+  .phase-timeline { font-size: 13px; color: var(--grey-700); margin-bottom: 24px; }
+  .phase-items { list-style: none; margin-bottom: 24px; }
+  .phase-items li {
+    font-size: 14px; color: var(--grey-500); padding: 8px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    display: flex; gap: 10px; align-items: flex-start;
+  }
+  .phase-items li:last-child { border-bottom: none; }
+  .phase-items li::before { content: '·'; color: var(--grey-700); font-size: 20px; line-height: 1; flex-shrink: 0; margin-top: -2px; }
+  .phase-items li span {
+    font-size: 10px; background: rgba(255,255,255,0.06); color: var(--grey-600);
+    padding: 2px 6px; border-radius: var(--radius-s); font-family: monospace;
+    flex-shrink: 0; margin-top: 3px;
+  }
+  .phase-impact { border-radius: var(--radius-m); padding: 14px 16px; margin-top: 4px; }
+  .phase-card.p1 .phase-impact { background: rgba(64,183,97,0.1); border: 1px solid rgba(64,183,97,0.2); }
+  .phase-card.p2 .phase-impact { background: rgba(230,81,0,0.1);  border: 1px solid rgba(230,81,0,0.2); }
+  .phase-card.p3 .phase-impact { background: rgba(255,255,0,0.07); border: 1px solid rgba(255,255,0,0.15); }
+  .phase-impact-label { font-size: 11px; text-transform: uppercase; letter-spacing: 1.5px; font-weight: 700; margin-bottom: 4px; }
+  .phase-card.p1 .phase-impact-label { color: #40B761; }
+  .phase-card.p2 .phase-impact-label { color: var(--high); }
+  .phase-card.p3 .phase-impact-label { color: var(--yellow-500); }
+  .phase-impact-val { font-size: 20px; font-weight: 700; color: var(--white); }
+
+  /* METHODOLOGY */
+  .method-bg { background: var(--grey-100); padding: 72px 0; }
+  .method-inner { max-width: 1200px; margin: 0 auto; padding: 0 40px; }
+  .method-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin-top: 40px; }
+  .method-card { background: var(--white); border-radius: var(--radius-m); padding: 24px; border-top: 3px solid var(--deep-blue-800); border: 1px solid var(--border); }
+  .method-icon { font-size: 28px; margin-bottom: 12px; }
+  .method-card h4 { font-size: 14px; font-weight: 600; margin-bottom: 8px; color: var(--foreground); }
+  .method-card p { font-size: 13px; color: var(--grey-600); line-height: 1.6; }
+
+  /* ── FOOTER ───────────────────────────────────────────────── */
+  footer { background: var(--deep-blue-800); border-top: 1px solid rgba(255,255,255,0.06); padding: 40px; text-align: center; }
+  footer p { color: #555; font-size: 13px; line-height: 1.8; }
+  footer strong { color: #888; }
+
+  @media (max-width: 900px) {
+    .exec-grid, .scores-grid, .findings-top, .phases { grid-template-columns: 1fr; }
+    .method-grid { grid-template-columns: 1fr 1fr; }
+    nav { padding: 0 20px; }
+    .nav-links { display: none; }
+    .section { padding: 48px 20px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-brand">
+    <span class="tag">Confidential</span>
+    Avis UX/UI Audit · April 2026
+  </div>
+  <div class="nav-links">
+    <a href="#scores">Scores</a>
+    <a href="#findings">Findings</a>
+    <a href="#details">Analysis</a>
+    <a href="#roadmap">Roadmap</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-eyebrow">Monstarlab Americas · Conversion-Focused Assessment</div>
+  <h1>UX/UI Audit<br><span>avis.com</span></h1>
+  <p class="hero-sub">Reservation Flow, Information Architecture & Design System Analysis — focused on friction points between user intent and booking completion.</p>
+  <div class="hero-stats">
+    <div class="hero-stat">
+      <div class="hero-stat-num">34</div>
+      <div class="hero-stat-label">Total Findings</div>
+    </div>
+    <div class="hero-stat">
+      <div class="hero-stat-num red">13</div>
+      <div class="hero-stat-label">Critical Issues</div>
+    </div>
+    <div class="hero-stat">
+      <div class="hero-stat-num">16</div>
+      <div class="hero-stat-label">High Severity</div>
+    </div>
+    <div class="hero-stat">
+      <div class="hero-stat-num">6</div>
+      <div class="hero-stat-label">Audit Dimensions</div>
+    </div>
+    <div class="hero-stat">
+      <div class="hero-stat-num red">3</div>
+      <div class="hero-stat-label">Roadmap Phases</div>
+    </div>
+  </div>
+  <div class="hero-meta">Prepared by Monstarlab Americas · April 2026 · Confidential</div>
+</div>
+
+<!-- EXECUTIVE SUMMARY REMOVED -->
+<div style="display:none"><div class="section">
+  <div class="section-header">
+    <div class="section-eyebrow">Executive Summary</div>
+    <h2 class="section-title">The booking experience is losing conversions at every stage</h2>
+    <p class="section-desc">Avis sits below the J.D. Power industry average for customer satisfaction. The website is a significant contributor — structural friction appears from the homepage search widget through vehicle selection, extras, and checkout.</p>
+  </div>
+  <div class="exec-grid">
+    <div class="exec-text">
+      <p>Users encounter pricing opacity at the very first interaction — there is no estimated rate, no starting-from indicator, and no price preview anywhere in the initial search experience. Competitors surface pricing before users commit to a full search. This alone is likely the single largest conversion leak in the funnel.</p>
+      <p>The design system exhibits inconsistencies that erode trust at a subconscious level. Typography scales shift between pages, button treatments vary without semantic rationale, and spacing rhythms break between sections. Components feel assembled from different codebases rather than a unified system.</p>
+      <p>For a brand competing against aggregators like Kayak, Google Travel, and Turo — which offer transparent, comparison-friendly interfaces — these inconsistencies compound into a perception gap that pushes price-sensitive users toward third-party channels.</p>
+    </div>
+    <div class="exec-callout">
+      <h3>Key Risk Areas</h3>
+      <div class="exec-callout-item">
+        <div class="exec-icon">💰</div>
+        <p><strong>Price hidden until deep in the funnel.</strong> Users must complete the full form before seeing any pricing — a behavior that competitors have eliminated.</p>
+      </div>
+      <div class="exec-callout-item">
+        <div class="exec-icon">🐛</div>
+        <p><strong>$NaN rendering in the checkout.</strong> A raw JavaScript error appears in financial UI — a severe trust violation that signals unreliability.</p>
+      </div>
+      <div class="exec-callout-item">
+        <div class="exec-icon">📱</div>
+        <p><strong>Mobile experience trails 3.5 points behind industry average</strong> — the largest gap across all dimensions, critical given 60%+ of travel searches are mobile.</p>
+      </div>
+      <div class="exec-callout-item">
+        <div class="exec-icon">🔗</div>
+        <p><strong>Dead links on Accessibility and Feedback.</strong> Both footer links point to '#' — legal exposure and closed recovery channels.</p>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- SCORES REMOVED -->
+<div class="scores-bg" id="scores" style="display:none">
+  <div class="scores-inner">
+    <div class="section-header">
+      <div class="section-eyebrow">Audit Scoring</div>
+      <h2 class="section-title">Avis vs. Industry Benchmarks</h2>
+      <p class="section-desc">Scored against Enterprise, Hertz, National, Sixt, and aggregator platforms. Industry averages reflect Baymard Institute benchmarks for travel and booking UX.</p>
+    </div>
+    <div class="scores-grid">
+      <div class="score-cards">
+        <!-- Score rows injected by JS -->
+      </div>
+      <div>
+        <div class="chart-wrap">
+          <canvas id="radarChart"></canvas>
+        </div>
+        <div class="chart-legend">
+          <span><span class="chart-legend-dot" style="background:#CC0000"></span>Avis</span>
+          <span><span class="chart-legend-dot" style="background:#1565C0"></span>Industry Average</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FINDINGS OVERVIEW -->
+<div class="findings-bg" id="findings">
+  <div class="findings-inner">
+    <div class="section-header">
+      <div class="section-eyebrow">Findings Overview</div>
+      <h2 class="section-title">34 findings across 6 audit dimensions</h2>
+      <p class="section-desc">13 critical issues directly impact booking completion rates. 16 high-severity findings add measurable conversion friction over time.</p>
+    </div>
+    <div class="findings-top">
+      <div class="findings-chart-wrap">
+        <canvas id="barChart"></canvas>
+      </div>
+      <div class="severity-totals">
+        <div class="sev-row critical">
+          <div class="sev-count">13</div>
+          <div class="sev-info">
+            <h4>Critical</h4>
+            <p>Directly cause funnel abandonment or create trust violations that deter future engagement</p>
+          </div>
+        </div>
+        <div class="sev-row high">
+          <div class="sev-count">16</div>
+          <div class="sev-info">
+            <h4>High Severity</h4>
+            <p>Add measurable friction that degrades completion rates over time</p>
+          </div>
+        </div>
+        <div class="sev-row medium">
+          <div class="sev-count">5</div>
+          <div class="sev-info">
+            <h4>Medium Severity</h4>
+            <p>Polish items that individually are tolerable but collectively signal a lack of design rigor</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <table class="cat-table">
+      <thead>
+        <tr>
+          <th>Category</th>
+          <th>Total</th>
+          <th>Critical</th>
+          <th>High</th>
+          <th>Medium</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="cat-icon">🔄</span><span class="cat-name">Reservation Flow UX</span></td>
+          <td><span class="badge total">9</span></td>
+          <td><span class="badge critical">3</span></td>
+          <td><span class="badge high">5</span></td>
+          <td><span class="badge medium">1</span></td>
+        </tr>
+        <tr>
+          <td><span class="cat-icon">🗂️</span><span class="cat-name">Information Architecture</span></td>
+          <td><span class="badge total">3</span></td>
+          <td><span class="badge critical">1</span></td>
+          <td><span class="badge high">2</span></td>
+          <td><span class="badge medium">0</span></td>
+        </tr>
+        <tr>
+          <td><span class="cat-icon">🎨</span><span class="cat-name">Design System & Components</span></td>
+          <td><span class="badge total">10</span></td>
+          <td><span class="badge critical">3</span></td>
+          <td><span class="badge high">4</span></td>
+          <td><span class="badge medium">3</span></td>
+        </tr>
+        <tr>
+          <td><span class="cat-icon">🧠</span><span class="cat-name">Conversion Psychology</span></td>
+          <td><span class="badge total">3</span></td>
+          <td><span class="badge critical">2</span></td>
+          <td><span class="badge high">0</span></td>
+          <td><span class="badge medium">1</span></td>
+        </tr>
+        <tr>
+          <td><span class="cat-icon">📱</span><span class="cat-name">Mobile Experience</span></td>
+          <td><span class="badge total">5</span></td>
+          <td><span class="badge critical">2</span></td>
+          <td><span class="badge high">3</span></td>
+          <td><span class="badge medium">0</span></td>
+        </tr>
+        <tr>
+          <td><span class="cat-icon">♿</span><span class="cat-name">Accessibility & Trust</span></td>
+          <td><span class="badge total">4</span></td>
+          <td><span class="badge critical">2</span></td>
+          <td><span class="badge high">2</span></td>
+          <td><span class="badge medium">0</span></td>
+        </tr>
+        <tr>
+          <td><strong>Total</strong></td>
+          <td><span class="badge total">34</span></td>
+          <td><span class="badge critical">13</span></td>
+          <td><span class="badge high">16</span></td>
+          <td><span class="badge medium">5</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- FINDINGS DETAIL -->
+<div class="findings-detail-bg" id="details">
+  <div class="findings-detail-inner">
+    <div class="section-header">
+      <div class="section-eyebrow">Detailed Findings</div>
+      <h2 class="section-title">Analysis by dimension</h2>
+      <p class="section-desc">Every finding includes the observed issue, conversion impact, and a specific recommendation. Click any finding to expand.</p>
+    </div>
+
+    <!-- 1. RESERVATION FLOW -->
+    <div class="dim-section">
+      <div class="dim-header">
+        <div class="dim-icon">🔄</div>
+        <div>
+          <div class="dim-title">1. Reservation Flow UX</div>
+          <div class="dim-count">9 findings · 3 critical · 5 high · 1 medium · Score: 4/10</div>
+        </div>
+      </div>
+
+      <div class="finding-card critical open">
+        <div class="finding-header" onclick="toggle(this)">
+          <span class="finding-id">RF-01</span>
+          <span class="badge critical">Critical</span>
+          <span class="finding-title">No price visibility until deep in the funnel</span>
+          <span class="finding-toggle">▾</span>
+        </div>
+        <div class="finding-body">
+          <div class="finding-row">
+            <div class="finding-row-label">Location</div>
+            <div class="finding-row-text">Homepage search widget and vehicle selection page</div>
+          </div>
+          <div class="finding-row">
+            <div class="finding-row-label">Issue</div>
+            <div class="finding-row-text">Users must complete the full search form, submit it, and scroll through vehicle results before seeing any pricing. There is no estimated price range, no starting-at indicator, and no price preview. Competitors like Kayak, Turo, and Hertz show price ranges before requiring users to commit to a full search — forcing Avis users to invest 30–60 seconds before receiving the most important piece of information in a booking decision.</div>
+          </div>
+          <div class="impact-chip">⚡ Likely the single largest conversion leak in the funnel</div>
+          <div class="rec-box">Add a price-range indicator to search results or beneath the search widget after location/date selection. Even a 'Starting from $XX/day' estimate based on selected location reduces perceived risk and keeps users engaged.</div>
+        </div>
+      </div>
+
+      <div class="finding-card critical">
+        <div class="finding-header" onclick="toggle(this)">
+          <span class="finding-id">RF-02</span>
+          <span class="badge critical">Critical</span>
+          <span class="finding-title">Time picker lacks contextual intelligence</span>
+          <span class="finding-toggle">▾</span>
+        </div>
+        <div class="finding-body">
+          <div class="finding-row">
+            <div class="finding-row-label">Location</div>
+            <div class="finding-row-text">Homepage and /reservation/make-reservation pickup/dropoff time fields</div>
+          </div>
+          <div class="finding-row">
+            <div class="finding-row-label">Issue</div>
+            <div class="finding-row-text">The time picker defaults to 12:00 PM regardless of context. A user selecting a 6:00 AM pickup at a location that opens at 7:00 AM receives no warning until much later in the flow. This creates a trust-breaking moment requiring users to restart the process — and a meaningful percentage will not.</div>
+          </div>
+          <div class="rec-box">Validate location hours in real time. Gray out unavailable time slots. Show location hours inline when a pickup location is selected. Pre-populate based on common rental patterns for the selected location type.</div>
+        </div>
+      </div>
+
+      <div class="finding-card high">
+        <div class="finding-header" onclick="toggle(this)">
+          <span class="finding-id">RF-03</span>
+          <span class="badge high">High</span>
+          <span class="finding-title">Driver age and residency fields feel like gatekeeping</span>
+          <span class="finding-toggle">▾</span>
+        </div>
+        <div class="finding-body">
+          <div class="finding-row">
+            <div class="finding-row-label">Issue</div>
+            <div class="finding-row-text">The 'Driver Age: 25+' and 'Residency: US' fields are collapsed and appear as afterthoughts, but carry significant pricing implications. Drivers under 25 face surcharges not disclosed here. Changing these fields mid-flow can reset pricing or availability — leaving young drivers and international visitors feeling the site was not designed for them.</div>
+          </div>
+          <div class="rec-box">Surface age and residency fields more prominently. When a user indicates they are under 25, immediately show a clear explanation of the young-driver surcharge rather than surprising them at checkout.</div>
+        </div>
+      </div>
+
+      <div class="finding-card high">
+        <div class="finding-header" onclick="toggle(this)">
+          <span class="finding-id">RF-04</span>
+          <span class="badge high">High</span>
+          <span class="finding-title">Wizard Number field creates cognitive friction for non-members</span>
+          <span class="finding-toggle">▾</span>
+        </div>
+        <div class="finding-body">
+          <div class="finding-row">
+            <div class="finding-row-label">Issue</div>
+            <div class="finding-row-text">The 'Apply Wizard Number' toggle is prominent for the majority of users who are not Avis Preferred members. 'Wizard Number' is internal jargon that means nothing to a first-time visitor, creating choice paralysis as they wonder if they're leaving money on the table.</div>
+          </div>
+          <div class="rec-box">Replace 'Wizard Number' with 'Have a membership or discount code?' Move it to a secondary panel. Add micro-copy: 'Not a member? You can join for free after booking.'</div>
+        </div>
+      </div>
+
+      <div class="finding-card high">
+        <div class="finding-header" onclick="toggle(this)">
+          <span class="finding-id">RF-05</span>
+          <span class="badge high">High</span>
+          <span class="finding-title">No return-to-same-location toggle is visible</span>
+          <span class="finding-toggle">▾</span>
+        </div>
+        <div class="finding-body">
+          <div class="finding-row">
+            <div class="finding-row-label">Issue</div>
+            <div class="finding-row-text">One-way rentals are a common use case, but the search widget presents no clear toggle for same-location vs. one-way return. Users must discover this through the Products & Services navigation — adding unnecessary steps and potentially causing users to assume Avis doesn't support it.</div>
+          </div>
+          <div class="rec-box">Add a visible 'Return to same location' checkbox directly in the search widget, with the drop-off field appearing when unchecked. This is standard on Enterprise, Hertz, and every major aggregator.</div>
+        </div>
+      </div>
+
+      <div class="finding-card critical">
+        <div class="finding-header" onclick="toggle(this)">
+          <span class="finding-id">RF-06</span>
+          <span class="badge critical">Critical</span>
+          <span class="finding-title">Vehicle cards lack comparison-critical information</span>
+          <span class="finding-toggle">▾</span>
+        </div>
+        <div class="finding-body">
+          <div class="finding-row">
+            <div class="finding-row-label">Issue</div>
+            <div class="finding-row-text">Vehicle cards show only the car class name, an image, passenger count, and luggage capacity. No price per day, no total estimated cost, no fuel type, no transmission type, no mileage policy. Users cannot comparison-shop within Avis — which incentivizes them to comparison-shop across brands instead.</div>
+          </div>
+          <div class="rec-box">Add per-day and estimated-total pricing on every vehicle card. Include fuel type, transmission, and 2–3 feature highlights. Enable side-by-side comparison of 2–3 vehicles. These are table-stakes on Sixt, Enterprise, and every aggregator.</div>
+        </div>
+      </div>
+
+      <div class="finding-card high">
+        <div class="finding-header" onclick="toggle(this)">
+          <span class="finding-id">RF-07</span>
+          <span class="badge high">High</span>
+          <span class="finding-title">Vehicle category tabs are not mutually exclusive</span>
+          <span class="finding-toggle">▾</span>
+        </div>
+        <div class="finding-body">
+          <div class="finding-row">
+            <div class="finding-row-label">Issue</div>
+            <div class="finding-row-text">The tab categories overlap — a Lincoln Navigator appears under both 'Popular' and 'SUVs'. The tabs function as loosely curated collections rather than filters, confusing mental models and wasting scanning time with repeated vehicles.</div>
+          </div>
+          <div class="rec-box">Make categories mutually exclusive, or replace tabs with a proper filtering system allowing multi-select across vehicle type, price range, passenger count, and features.</div>
+        </div>
+      </div>
+
+      <div class="finding-card medium">
+        <div class="finding-header" onclick="toggle(this)">
+          <span class="finding-id">RF-08</span>
+          <span class="badge medium">Medium</span>
+          <span class="finding-title">Vehicle images inconsistent in angle, lighting, and background</span>
+          <span class="finding-toggle">▾</span>
+        </div>
+        <div class="finding-body">
+          <div class="finding-row">
+            <div class="finding-row-label">Issue</div>
+            <div class="finding-row-text">Some vehicles are shown at a three-quarter front angle, others from the side. Backgrounds vary from transparent cutouts to studio grays. Lighting temperatures differ between makes. Subconscious trust erosion — inconsistent imagery signals inconsistent quality control.</div>
+          </div>
+          <div class="rec-box">Standardize all vehicle photography to a single angle, background, and lighting setup.</div>
+        </div>
+      </div>
+
+      <div class="finding-card high">
+        <div class="finding-header" onclick="toggle(this)">
+          <span class="finding-id">RF-10</span>
+          <span class="badge high">High</span>
+          <span class="finding-title">Protection and add-on upsells are positioned to feel mandatory</span>
+          <span class="finding-toggle">▾</span>
+        </div>
+        <div class="finding-body">
+          <div class="finding-row">
+            <div class="finding-row-label">Issue</div>
+            <div class="finding-row-text">The Protections and Add-ons sections default to 'None' but are positioned inline with required booking information. Their visual weight suggests they are required steps rather than optional enhancements — users either feel pressured or confused about skipping protections.</div>
+          </div>
+          <div class="rec-box">Visually separate optional upsells from required booking information. Use clear labels like 'Optional: Add Protection' with a secondary visual treatment.</div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- 2. IA -->
+    <div class="dim-section">
+      <div class="dim-header">
+        <div class="dim-icon">🗂️</div>
+        <div>
+          <div class="dim-title">2. Information Architecture</div>
+          <div class="dim-count">3 findings · 1 critical · 2 high · 0 medium · Score: 4/10</div>
+        </div>
+      </div>
+
+      <div class="finding-card high">
+        <div class="finding-header" onclick="toggle(this)">
+          <span class="finding-id">IA-01</span>
+          <span class="badge high">High</span>
+          <span class="finding-title">Navigation hierarchy does not match user intent priorities</span>
+          <span class="finding-toggle">▾</span>
+        </div>
+        <div class="finding-body">
+          <div class="finding-row">
+            <div class="finding-row-label">Issue</div>
+            <div class="finding-row-text">The primary navigation presents: Book, Manage Booking, Business Rentals, Avis Preferred, Deals. 'Business Rentals' occupies the third position ahead of 'Deals,' which is far more relevant to consumer users. 'Avis Preferred' as a top-level item creates noise for non-members.</div>
+          </div>
+          <div class="rec-box">Reorder to match user frequency: Book, Deals, Manage Booking, Avis Preferred, Business. Consolidate 'Business Rentals' and 'Avis Preferred' into a single 'Account & Programs' dropdown.</div>
+        </div>
+      </div>
+
+      <div class="finding-card critical">
+        <div class="finding-header" onclick="toggle(this)">
+          <span class="finding-id">IA-03</span>
+          <span class="badge critical">Critical</span>
+          <span class="finding-title">Deals page is disconnected from the booking flow</span>
+          <span class="finding-toggle">▾</span>
+        </div>
+        <div class="finding-body">
+          <div class="finding-row">
+            <div class="finding-row-label">Issue</div>
+            <div class="finding-row-text">Deal cards link to offer pages that describe the deal but require the user to navigate back to the search widget to actually book. The deal does not pre-populate the search or automatically apply a discount code — users who click a deal must figure out how to claim the offer.</div>
+          </div>
+          <div class="rec-box">When a user clicks a deal, take them directly to the search widget with the discount pre-applied and a confirmation banner showing the deal is active. Eliminate the intermediate marketing page.</div>
+        </div>
+      </div>
+
+      <div class="finding-card high">
+        <div class="finding-header" onclick="toggle(this)">
+          <span class="finding-id">IA-08</span>
+          <span class="badge high">High</span>
+          <span class="finding-title">FAQ page buries answers in wall-of-text format</span>
+          <span class="finding-toggle">▾</span>
+        </div>
+        <div class="finding-body">
+          <div class="finding-row">
+            <div class="finding-row-label">Issue</div>
+            <div class="finding-row-text">The reservation FAQ presents questions in paragraph form with multi-paragraph answers. No accordion pattern, no jump-to navigation, and no search capability within FAQ content.</div>
+          </div>
+          <div class="rec-box">Implement an accordion pattern for FAQ items. Add a search bar at the top. Consider answering the most common questions (cancellation policy, age requirements, insurance) contextually within the booking flow.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. DESIGN SYSTEM -->
+    <div class="dim-section">
+      <div class="dim-header">
+        <div class="dim-icon">🎨</div>
+        <div>
+          <div class="dim-title">3. Design System & Components</div>
+          <div class="dim-count">10 findings · 3 critical · 4 high · 3 medium · Score: 4/10</div>
+        </div>
+      </div>
+
+      <div class="finding-card high">
+        <div class="finding-header" onclick="toggle(this)">
+          <span class="finding-id">DS-01</span>
+          <span class="badge high">High</span>
+          <span class="finding-title">Typography scale is inconsistent across pages</span>
+          <span class="finding-toggle">▾</span>
+        </div>
+        <div class="finding-body">
+          <div class="finding-row">
+            <div class="finding-row-label">Issue</div>
+            <div class="finding-row-text">Heading sizes shift between pages without a governing scale. Body text appears in at least three different sizes across the site. Pages appear designed independently rather than as part of a coherent system.</div>
+          </div>
+          <div class="rec-box">Establish a 5–6 step type scale (e.g. 14, 16, 20, 28, 36, 48px) and enforce it across all pages using CSS custom properties.</div>
+        </div>
+      </div>
+
+      <div class="finding-card medium">
+        <div class="finding-header" onclick="toggle(this)">
+          <span class="finding-id">DS-02</span>
+          <span class="badge medium">Medium</span>
+          <span class="finding-title">ALL-CAPS headings used inconsistently</span>
+          <span class="finding-toggle">▾</span>
+        </div>
+        <div class="finding-body">
+          <div class="finding-row">
+            <div class="finding-row-label">Issue</div>
+            <div class="finding-row-text">Some headings are all-caps, others title case, others sentence case. When all-caps is used for everything — primary headings AND secondary labels AND vehicle category tabs — it signals nothing. The typographic hierarchy flattens.</div>
+          </div>
+          <div class="rec-box">Reserve all-caps for a single use (overline labels OR section titles). Never use for body-level content. Always apply letter-spacing (+0.05em) with all-caps.</div>
+        </div>
+      </div>
+
+      <div class="finding-card high">
+        <div class="finding-header" onclick="toggle(this)">
+          <span class="finding-id">DS-03</span>
+          <span class="badge high">High</span>
+          <span class="finding-title">Font weight distribution creates binary visual hierarchy</span>
+          <span class="finding-toggle">▾</span>
+        </div>
+        <div class="finding-body">
+          <div class="finding-row">
+            <div class="finding-row-label">Issue</div>
+            <div class="finding-row-text">The site is either bold or regular with no intermediate weights. Headings, labels, CTAs, and emphasis text all share the same bold weight, flattening hierarchy and forcing the eye to work harder during scanning.</div>
+          </div>
+          <div class="rec-box">Introduce medium (500) and semibold (600) weights for sub-labels, metadata, and secondary CTAs. Reserve bold (700) for primary headings and primary CTAs only.</div>
+        </div>
+      </div>
+
+      <div class="finding-card critical">
+        <div class="finding-header" onclick="toggle(this)">
+          <span class="finding-id">DS-04</span>
+          <span class="badge critical">Critical</span>
+          <span class="finding-title">Primary CTA color is not consistently applied</span>
+          <span class="finding-toggle">▾</span>
+        </div>
+        <div class="finding-body">
+          <div class="finding-row">
+            <div class="finding-row-label">Issue</div>
+            <div class="finding-row-text">The primary CTA treatment shifts between pages. 'Show Vehicles', 'Book Now', 'Join for Free', and 'Enroll Now' buttons do not appear to use the same color value or visual treatment. Some have solid fills, others have different hover states — users must re-learn 'what do I click?' on each new screen.</div>
+          </div>
+          <div class="rec-box">Define a single primary-action color token and button style. Apply it to every primary CTA with zero exceptions. Secondary actions get a distinctly different treatment (outline, ghost, or muted fill).</div>
+        </div>
+      </div>
+
+      <div class="finding-card medium">
+        <div class="finding-header" onclick="toggle(this)">
+          <span class="finding-id">DS-05</span>
+          <span class="badge medium">Medium</span>
+          <span class="finding-title">Dark theme sections use inconsistent background values</span>
+          <span class="finding-toggle">▾</span>
+        </div>
+        <div class="finding-body">
+          <div class="finding-row">
+            <div class="finding-row-label">Issue</div>
+            <div class="finding-row-text">The 'Avis First' hero, 'Avis Preferred' section, and app download section each use different dark backgrounds. Dark sections lose their emphasis power when each feels like a different design decision.</div>
+          </div>
+          <div class="rec-box">Establish a maximum of two dark-surface tokens. Photographic backgrounds should use a standardized gradient overlay to unify with the color system.</div>
+        </div>
+      </div>
+
+      <div class="finding-card critical">
+        <div class="finding-header" onclick="toggle(this)">
+          <span class="finding-id">DS-06</span>
+          <span class="badge critical">Critical</span>
+          <span class="finding-title">Accent color (Avis red) is semantically overloaded</span>
+          <span class="finding-toggle">▾</span>
+        </div>
+        <div class="finding-body">
+          <div class="finding-row">
+            <div class="finding-row-label">Issue</div>
+            <div class="finding-row-text">The Avis brand red appears on the logo, sale badges, urgency indicators, error states, and CTA buttons. A single color serving this many purposes means users cannot distinguish between 'this is the Avis brand,' 'this is a sale,' 'this is urgent,' and 'this is an error.' When red means everything, it means nothing.</div>
+          </div>
+          <div class="rec-box">Separate semantic colors from brand colors. Use Avis red exclusively for brand/logo contexts. Assign distinct hues for errors, sales, and urgency.</div>
+        </div>
+      </div>
+
+      <div class="finding-card critical">
+        <div class="finding-header" onclick="toggle(this)">
+          <span class="finding-id">DS-07</span>
+          <span class="badge critical">Critical</span>
+          <span class="finding-title">Card component has at least three incompatible variants</span>
+          <span class="finding-toggle">▾</span>
+        </div>
+        <div class="finding-body">
+          <div class="finding-row">
+            <div class="finding-row-label">Issue</div>
+            <div class="finding-row-text">Deal cards, vehicle cards, and destination cards share no consistent padding, border-radius, shadow, or interaction pattern. Three incompatible card patterns on a single page tell the user this is not one system — it's three systems stitched together, lowering confidence in overall platform quality.</div>
+          </div>
+          <div class="rec-box">Define a base card component with consistent padding (16–24px), border-radius (one value site-wide), and elevation. Create card variants through content composition, not structural redesign.</div>
+        </div>
+      </div>
+
+      <div class="finding-card high">
+        <div class="finding-header" onclick="toggle(this)">
+          <span class="finding-id">DS-08</span>
+          <span class="badge high">High</span>
+          <span class="finding-title">Button component lacks a clear three-tier hierarchy</span>
+          <span class="finding-toggle">▾</span>
+        </div>
+        <div class="finding-body">
+          <div class="finding-row">
+            <div class="finding-row-label">Issue</div>
+            <div class="finding-row-text">Primary, secondary, and tertiary actions do not follow a consistent hierarchy. Some secondary actions are styled similarly to primary CTAs. When the user cannot visually distinguish the primary action from secondary options, decision speed drops (Hick's Law).</div>
+          </div>
+          <div class="rec-box">Implement a strict three-tier button system: Primary (solid fill, high contrast, one per section), Secondary (outline or muted fill), Tertiary (text-only link style).</div>
+        </div>
+      </div>
+
+      <div class="finding-card high">
+        <div class="finding-header" onclick="toggle(this)">
+          <span class="finding-id">DS-09</span>
+          <span class="badge high">High</span>
+          <span class="finding-title">Form input styles are inconsistent across pages</span>
+          <span class="finding-toggle">▾</span>
+        </div>
+        <div class="finding-body">
+          <div class="finding-row">
+            <div class="finding-row-label">Issue</div>
+            <div class="finding-row-text">Text inputs across the site use different border treatments, focus states, label positions, and error styling. Label placement varies between floating labels, top-aligned labels, and placeholder-only labels — users must re-learn how to interact with inputs on every page.</div>
+          </div>
+          <div class="rec-box">Standardize on a single input component: consistent border (1px neutral gray), focus state (brand-color border), error state (red border + icon + message), top-aligned labels. Never use placeholder-only labels.</div>
+        </div>
+      </div>
+
+      <div class="finding-card medium">
+        <div class="finding-header" onclick="toggle(this)">
+          <span class="finding-id">DS-10</span>
+          <span class="badge medium">Medium</span>
+          <span class="finding-title">Spacing and padding values appear arbitrary</span>
+          <span class="finding-toggle">▾</span>
+        </div>
+        <div class="finding-body">
+          <div class="finding-row">
+            <div class="finding-row-label">Issue</div>
+            <div class="finding-row-text">Section spacing varies without a discernible rhythm. Card internal padding differs between card types. Spacing values do not appear to follow an 8-point grid or any consistent scale — the eye cannot establish a rhythm, which increases cognitive load during scanning.</div>
+          </div>
+          <div class="rec-box">Adopt an 8-point spacing scale (8, 16, 24, 32, 48, 64, 96px). Map every spacing decision to this scale using CSS custom properties (--space-xs through --space-2xl).</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4. CONVERSION PSYCHOLOGY -->
+    <div class="dim-section">
+      <div class="dim-header">
+        <div class="dim-icon">🧠</div>
+        <div>
+          <div class="dim-title">4. Conversion Psychology</div>
+          <div class="dim-count">3 findings · 2 critical · 0 high · 1 medium · Score: 5/10</div>
+        </div>
+      </div>
+
+      <div class="finding-card critical">
+        <div class="finding-header" onclick="toggle(this)">
+          <span class="finding-id">CP-01</span>
+          <span class="badge critical">Critical</span>
+          <span class="finding-title">No progress indicator in the booking funnel</span>
+          <span class="finding-toggle">▾</span>
+        </div>
+        <div class="finding-body">
+          <div class="finding-row">
+            <div class="finding-row-label">Issue</div>
+            <div class="finding-row-text">The booking process involves at least four distinct steps, but there is no progress bar, step indicator, or breadcrumb trail. Users at the extras/protections screen have no idea if they are one step or five steps from completion. Uncertainty about process length is one of the top three drivers of booking abandonment in travel UX.</div>
+          </div>
+          <div class="impact-chip">⚡ Top 3 driver of booking abandonment in travel (Baymard)</div>
+          <div class="rec-box">Add a clear 3–4 step progress indicator at the top of every booking page: Search → Select Vehicle → Review & Extras → Confirm. Show the current step highlighted.</div>
+        </div>
+      </div>
+
+      <div class="finding-card critical">
+        <div class="finding-header" onclick="toggle(this)">
+          <span class="finding-id">CP-03</span>
+          <span class="badge critical">Critical</span>
+          <span class="finding-title">Social proof is entirely absent from the booking flow</span>
+          <span class="finding-toggle">▾</span>
+        </div>
+        <div class="finding-body">
+          <div class="finding-row">
+            <div class="finding-row-label">Issue</div>
+            <div class="finding-row-text">No reviews, ratings, testimonials, or trust indicators anywhere in the booking flow. The site relies entirely on brand recognition and pricing to convert. In a market where users can comparison-shop across a dozen providers in minutes, the absence of social proof means Avis is competing on price alone.</div>
+          </div>
+          <div class="rec-box">Add a fleet satisfaction score, real customer reviews on vehicle classes, a 'trusted by X million travelers' badge, and ratings on the pickup experience at specific locations. These convert better than discounts.</div>
+        </div>
+      </div>
+
+      <div class="finding-card medium">
+        <div class="finding-header" onclick="toggle(this)">
+          <span class="finding-id">CP-07</span>
+          <span class="badge medium">Medium</span>
+          <span class="finding-title">Membership benefits expressed in points, not value</span>
+          <span class="finding-toggle">▾</span>
+        </div>
+        <div class="finding-body">
+          <div class="finding-row">
+            <div class="finding-row-label">Issue</div>
+            <div class="finding-row-text">The loyalty program communicates value in Avis Preferred Points — requiring mental math (500 points earned, 700 points needed for a free day = $700 in rentals). Complex reward structures reduce enrollment rates.</div>
+          </div>
+          <div class="rec-box">Lead with concrete value: 'Earn a free rental day for every $700 you spend.' Add a simple calculator: 'How many times do you rent per year? Here's what you'd earn.'</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 5. MOBILE -->
+    <div class="dim-section">
+      <div class="dim-header">
+        <div class="dim-icon">📱</div>
+        <div>
+          <div class="dim-title">5. Mobile Experience</div>
+          <div class="dim-count">5 findings · 2 critical · 3 high · 0 medium · Score: 4/10 · Worst gap vs. industry (−3.5)</div>
+        </div>
+      </div>
+
+      <div class="finding-card critical">
+        <div class="finding-header" onclick="toggle(this)">
+          <span class="finding-id">MB-01</span>
+          <span class="badge critical">Critical</span>
+          <span class="finding-title">Search widget not optimized for mobile thumb zones</span>
+          <span class="finding-toggle">▾</span>
+        </div>
+        <div class="finding-body">
+          <div class="finding-row">
+            <div class="finding-row-label">Issue</div>
+            <div class="finding-row-text">The search form fields are positioned in the upper portion of the screen, outside comfortable thumb reach on modern tall-screen phones. The 'Show Vehicles' CTA sits below multiple collapsed fields, requiring scrolling. Physical friction maps directly to cognitive friction and compounding abandonment risk.</div>
+          </div>
+          <div class="impact-chip">⚡ 60%+ of travel searches are mobile</div>
+          <div class="rec-box">Place the primary CTA in a sticky bottom bar. Collapse date/time into a single expandable picker. Consider a conversational, step-by-step mobile flow rather than replicating the desktop form layout.</div>
+        </div>
+      </div>
+
+      <div class="finding-card high">
+        <div class="finding-header" onclick="toggle(this)">
+          <span class="finding-id">MB-02</span>
+          <span class="badge high">High</span>
+          <span class="finding-title">Horizontal carousel conflicts with vertical page scroll</span>
+          <span class="finding-toggle">▾</span>
+        </div>
+        <div class="finding-body">
+          <div class="finding-row">
+            <div class="finding-row-label">Issue</div>
+            <div class="finding-row-text">The vehicle carousel requires horizontal swiping that conflicts with the page's vertical scroll. The swipe target area is not clearly delineated, and there is no pagination indicator showing how many vehicles are available.</div>
+          </div>
+          <div class="rec-box">Replace mobile carousel with a vertical scrolling list of vehicle cards, or implement a full-screen card-swipe pattern with clear pagination dots. Add a 'See all X vehicles' link to a filterable list view.</div>
+        </div>
+      </div>
+
+      <div class="finding-card high">
+        <div class="finding-header" onclick="toggle(this)">
+          <span class="finding-id">MB-03</span>
+          <span class="badge high">High</span>
+          <span class="finding-title">Touch targets on deal cards and navigation are undersized</span>
+          <span class="finding-toggle">▾</span>
+        </div>
+        <div class="finding-body">
+          <div class="finding-row">
+            <div class="finding-row-label">Issue</div>
+            <div class="finding-row-text">Several interactive elements fall below the 44×44px minimum touch target recommended by WCAG and Apple HIG. Footer links are particularly dense. Undersized touch targets cause mis-taps that trigger unintended navigation — users who accidentally leave a partially completed form may not return.</div>
+          </div>
+          <div class="rec-box">Audit all interactive elements for a minimum 44×44px touch target. Increase footer link spacing on mobile. Ensure navigation items have adequate padding for finger interaction.</div>
+        </div>
+      </div>
+
+      <div class="finding-card critical">
+        <div class="finding-header" onclick="toggle(this)">
+          <span class="finding-id">MB-04</span>
+          <span class="badge critical">Critical</span>
+          <span class="finding-title">QR code on mobile is a dead-end interaction</span>
+          <span class="finding-toggle">▾</span>
+        </div>
+        <div class="finding-body">
+          <div class="finding-row">
+            <div class="finding-row-label">Issue</div>
+            <div class="finding-row-text">The 'Avis App: Travel, Simplified' section with a QR code appears in the middle of mobile homepage content. On mobile, showing a QR code (which requires another device to scan) is meaningless and takes up valuable viewport space that pushes booking-relevant content further down the page.</div>
+          </div>
+          <div class="rec-box">On mobile, replace the QR code section with a smart banner or native app-install prompt that links directly to the App Store or Google Play. Remove the QR code entirely on mobile viewports.</div>
+        </div>
+      </div>
+
+      <div class="finding-card high">
+        <div class="finding-header" onclick="toggle(this)">
+          <span class="finding-id">MB-05</span>
+          <span class="badge high">High</span>
+          <span class="finding-title">Footer on mobile extends 15+ screen-heights</span>
+          <span class="finding-toggle">▾</span>
+        </div>
+        <div class="finding-body">
+          <div class="finding-row">
+            <div class="finding-row-label">Issue</div>
+            <div class="finding-row-text">The footer on mobile renders all 40+ location links, company links, and legal links in a single-column format that makes the footer a trap — users lose their place, cannot find what they need, and may abandon the page entirely.</div>
+          </div>
+          <div class="rec-box">Collapse location links behind expandable sections. Show only the 5 most popular locations with a 'See all locations' link. Keep utility links (terms, privacy, help) in a compact, always-visible section at the top of the mobile footer.</div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- 6. ACCESSIBILITY -->
+    <div class="dim-section">
+      <div class="dim-header">
+        <div class="dim-icon">♿</div>
+        <div>
+          <div class="dim-title">6. Accessibility & Trust Signals</div>
+          <div class="dim-count">4 findings · 2 critical · 2 high · 0 medium · Score: 5/10</div>
+        </div>
+      </div>
+
+      <div class="finding-card critical">
+        <div class="finding-header" onclick="toggle(this)">
+          <span class="finding-id">AT-01</span>
+          <span class="badge critical">Critical</span>
+          <span class="finding-title">Accessibility page is a dead link</span>
+          <span class="finding-toggle">▾</span>
+        </div>
+        <div class="finding-body">
+          <div class="finding-row">
+            <div class="finding-row-label">Issue</div>
+            <div class="finding-row-text">The footer link labeled 'Accessibility' points to '#' — it goes nowhere. This is the single link on the site explicitly communicating accessibility commitment, and it is non-functional. Beyond ethical implications, this exposes Avis to ADA compliance scrutiny.</div>
+          </div>
+          <div class="impact-chip">🚨 Legal exposure — ADA compliance risk</div>
+          <div class="rec-box">Create a functional accessibility statement page that describes Avis's commitment to WCAG compliance, provides a contact method for accessibility issues, and documents any known limitations.</div>
+        </div>
+      </div>
+
+      <div class="finding-card critical">
+        <div class="finding-header" onclick="toggle(this)">
+          <span class="finding-id">AT-02</span>
+          <span class="badge critical">Critical</span>
+          <span class="finding-title">Feedback link is also a dead link</span>
+          <span class="finding-toggle">▾</span>
+        </div>
+        <div class="finding-body">
+          <div class="finding-row">
+            <div class="finding-row-label">Issue</div>
+            <div class="finding-row-text">Like the Accessibility link, 'Feedback' points to '#' and does nothing. Users who want to report issues have no mechanism to do so, closing a critical recovery channel and reducing the product team's visibility into real user problems.</div>
+          </div>
+          <div class="rec-box">Implement a functional feedback mechanism: either a form, a mailto link, or a third-party feedback tool. Offer it contextually after key interactions (post-booking, post-search with no results).</div>
+        </div>
+      </div>
+
+      <div class="finding-card high">
+        <div class="finding-header" onclick="toggle(this)">
+          <span class="finding-id">AT-03</span>
+          <span class="badge high">High</span>
+          <span class="finding-title">No visible trust indicators during checkout</span>
+          <span class="finding-toggle">▾</span>
+        </div>
+        <div class="finding-body">
+          <div class="finding-row">
+            <div class="finding-row-label">Issue</div>
+            <div class="finding-row-text">The checkout flow shows no SSL badge, no secure-payment indicator, no payment logos (Visa, Mastercard, Amex), and no 'Best Price Pledge' badge despite this being a documented program. Users entering payment information have no visual reassurance that their data is secure.</div>
+          </div>
+          <div class="impact-chip">⚡ Trust indicators reduce checkout abandonment 5–15% (Baymard)</div>
+          <div class="rec-box">Add recognizable trust badges at checkout: SSL indicator, accepted payment method logos, Best Price Pledge badge, and a brief security statement adjacent to the payment form.</div>
+        </div>
+      </div>
+
+      <div class="finding-card high">
+        <div class="finding-header" onclick="toggle(this)">
+          <span class="finding-id">AT-04</span>
+          <span class="badge high">High</span>
+          <span class="finding-title">Color contrast issues on light-on-dark sections</span>
+          <span class="finding-toggle">▾</span>
+        </div>
+        <div class="finding-body">
+          <div class="finding-row">
+            <div class="finding-row-label">Issue</div>
+            <div class="finding-row-text">Text overlaying dark backgrounds and photographic imagery does not always maintain WCAG AA contrast ratios (4.5:1 for normal text, 3:1 for large text). White text on photographic backgrounds is particularly vulnerable where image content varies. This is not just an accessibility issue — it's a readability issue for all users.</div>
+          </div>
+          <div class="rec-box">Apply consistent dark gradient overlays on all photographic backgrounds used with text. Use a minimum gradient opacity of 60% for white text legibility. Verify all contrast ratios.</div>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+</div>
+
+<!-- ROADMAP -->
+<div class="roadmap-bg" id="roadmap">
+  <div class="roadmap-inner">
+    <div class="section-header">
+      <div class="section-eyebrow">Prioritized Roadmap</div>
+      <h2 class="section-title">3 phases. 20 weeks. Up to 35% conversion improvement.</h2>
+      <p class="section-desc">Organized by conversion impact and implementation complexity. Phase 1 targets quick wins with the lowest development effort. Phase 3 addresses foundational design system investments.</p>
+    </div>
+    <div class="phases">
+      <div class="phase-card p1">
+        <div class="phase-num">Phase 1</div>
+        <div class="phase-title">Quick Wins</div>
+        <div class="phase-timeline">Weeks 0–4 · No architectural changes required</div>
+        <ul class="phase-items">
+          <li><span>AT-01</span><span>AT-02</span> Fix dead Accessibility and Feedback links</li>
+          <li><span>CP-01</span> Add progress indicator to booking funnel</li>
+          <li><span>AT-03</span> Add trust badges and payment logos to checkout</li>
+          <li><span>MB-04</span> Replace QR code with app-install link on mobile</li>
+          <li><span>MB-05</span> Collapse footer location links on mobile</li>
+        </ul>
+        <div class="phase-impact">
+          <div class="phase-impact-label">Expected Impact</div>
+          <div class="phase-impact-val">+8–12% booking completion</div>
+        </div>
+      </div>
+      <div class="phase-card p2">
+        <div class="phase-num">Phase 2</div>
+        <div class="phase-title">Flow Optimization</div>
+        <div class="phase-timeline">Weeks 4–10 · Design + development collaboration</div>
+        <ul class="phase-items">
+          <li><span>RF-06</span> Add pricing to vehicle selection cards</li>
+          <li><span>RF-02</span> Time-picker validation against location hours</li>
+          <li><span>IA-03</span> Pre-apply deals when clicking offer cards</li>
+          <li><span>MB-01</span> Mobile search widget with sticky CTA</li>
+          <li><span>MB-02</span> Mobile vehicle carousel → vertical list</li>
+        </ul>
+        <div class="phase-impact">
+          <div class="phase-impact-label">Expected Impact</div>
+          <div class="phase-impact-val">+15–25% booking completion</div>
+        </div>
+      </div>
+      <div class="phase-card p3">
+        <div class="phase-num">Phase 3</div>
+        <div class="phase-title">Design System & Architecture</div>
+        <div class="phase-timeline">Weeks 10–20 · Design system initiative required</div>
+        <ul class="phase-items">
+          <li><span>DS-01</span> Establish and enforce unified type scale</li>
+          <li><span>DS-04</span> Define single primary CTA color token</li>
+          <li><span>DS-07</span> Build unified card component system</li>
+          <li><span>DS-08</span> Strict three-tier button hierarchy</li>
+          <li><span>DS-09</span> Standardize form input components</li>
+          <li><span>DS-10</span> Adopt 8-point spacing scale</li>
+          <li><span>IA-01</span> Restructure navigation hierarchy</li>
+          <li><span>RF-08</span> Standardize vehicle photography</li>
+        </ul>
+        <div class="phase-impact">
+          <div class="phase-impact-label">Expected Impact</div>
+          <div class="phase-impact-val">+20–35% overall conversion + NPS improvement</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- METHODOLOGY REMOVED -->
+<div class="method-bg" style="display:none">
+  <div class="method-inner">
+    <div class="section-header">
+      <div class="section-eyebrow">Audit Methodology</div>
+      <h2 class="section-title">How this audit was conducted</h2>
+      <p class="section-desc">Expert heuristic evaluation of the live avis.com website (US English version) during April 2026, combining multiple established research frameworks.</p>
+    </div>
+    <div class="method-grid">
+      <div class="method-card">
+        <div class="method-icon">🔬</div>
+        <h4>Heuristic Evaluation</h4>
+        <p>Nielsen-Norman 10 heuristics applied across all evaluated pages, with special emphasis on error prevention and user control.</p>
+      </div>
+      <div class="method-card">
+        <div class="method-icon">📊</div>
+        <h4>Baymard Benchmarks</h4>
+        <p>992 hours of usability testing, 364 UX guidelines for travel and booking platforms. Industry averages derived from this research.</p>
+      </div>
+      <div class="method-card">
+        <div class="method-icon">🏆</div>
+        <h4>Competitive Analysis</h4>
+        <p>Enterprise, Hertz, National, Sixt, Turo, Kayak, Google Travel, and Expedia compared across all 7 audit dimensions.</p>
+      </div>
+      <div class="method-card">
+        <div class="method-icon">🧬</div>
+        <h4>Behavioral Psychology</h4>
+        <p>Hick's Law, Fitts's Law, Jakob's Law, peak-end rule, loss aversion, and commitment escalation theory applied to findings.</p>
+      </div>
+    </div>
+    <p style="font-size: 13px; color: var(--gray-400); margin-top: 32px; text-align: center;">Pages evaluated: Homepage · Reservation Search · Reservation Details · Avis Preferred · View/Modify/Cancel · Digital Check-In · Reservation FAQ · J.D. Power 2025 North America Rental Car Satisfaction Study referenced for industry benchmarks.</p>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <p><strong>Prepared by Monstarlab Americas</strong> · April 2026 · Confidential</p>
+  <p style="margin-top: 8px;">Conversion impact estimates in the roadmap are directional and based on industry benchmarks. Actual impact will vary based on traffic composition, device mix, and implementation quality. A/B testing is recommended for all Phase 1 and Phase 2 changes.</p>
+</footer>
+
+<script>
+// Toggle findings
+function toggle(header) {
+  const card = header.parentElement;
+  card.classList.toggle('open');
+}
+
+// Score data
+const scores = [
+  { label: 'Reservation Flow Clarity', avis: 4, industry: 6.5, delta: -2.5 },
+  { label: 'Price Transparency',        avis: 3, industry: 6.0, delta: -3.0 },
+  { label: 'Form Efficiency',           avis: 5, industry: 7.0, delta: -2.0 },
+  { label: 'Visual Hierarchy',          avis: 4, industry: 6.5, delta: -2.5 },
+  { label: 'Mobile Optimization',       avis: 4, industry: 7.5, delta: -3.5 },
+  { label: 'Trust & Confidence',        avis: 5, industry: 7.0, delta: -2.0 },
+  { label: 'Design System',             avis: 4, industry: 7.0, delta: -3.0 },
+];
+
+// Build score cards
+const container = document.querySelector('.score-cards');
+scores.forEach(s => {
+  const avisPct = (s.avis / 10) * 100;
+  const color = s.avis <= 3 ? '#D32F2F' : s.avis <= 4 ? '#E65100' : '#F9A825';
+  container.innerHTML += `
+    <div class="score-card">
+      <div class="score-label">${s.label}</div>
+      <div class="score-bar-wrap">
+        <div class="score-bar-track">
+          <div class="score-bar-fill" style="width:${avisPct}%;background:${color}"></div>
+          <div class="score-bar-industry" style="left:${s.industry*10}%"></div>
+        </div>
+      </div>
+      <div class="score-nums">
+        <span class="score-val" style="color:${color}">${s.avis}</span>
+        <span class="score-total">/10</span>
+        <span class="score-delta">${s.delta}</span>
+      </div>
+    </div>`;
+});
+
+// Radar chart
+const radarCtx = document.getElementById('radarChart').getContext('2d');
+new Chart(radarCtx, {
+  type: 'radar',
+  data: {
+    labels: ['Reservation Flow', 'Price Transparency', 'Form Efficiency', 'Visual Hierarchy', 'Mobile', 'Trust & Confidence', 'Design System'],
+    datasets: [
+      {
+        label: 'Avis',
+        data: [4, 3, 5, 4, 4, 5, 4],
+        backgroundColor: 'rgba(204,0,0,0.15)',
+        borderColor: '#CC0000',
+        borderWidth: 2,
+        pointBackgroundColor: '#CC0000',
+        pointRadius: 4,
+      },
+      {
+        label: 'Industry Average',
+        data: [6.5, 6, 7, 6.5, 7.5, 7, 7],
+        backgroundColor: 'rgba(21,101,192,0.08)',
+        borderColor: '#1565C0',
+        borderWidth: 2,
+        borderDash: [4, 4],
+        pointBackgroundColor: '#1565C0',
+        pointRadius: 4,
+      }
+    ]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    scales: {
+      r: {
+        min: 0, max: 10, ticks: { stepSize: 2, color: '#999', font: { size: 11 } },
+        grid: { color: 'rgba(0,0,0,0.07)' },
+        pointLabels: { color: '#444', font: { size: 11, weight: '600' } },
+        angleLines: { color: 'rgba(0,0,0,0.06)' }
+      }
+    },
+    plugins: { legend: { display: false } }
+  }
+});
+
+// Bar chart
+const barCtx = document.getElementById('barChart').getContext('2d');
+new Chart(barCtx, {
+  type: 'bar',
+  data: {
+    labels: ['Reservation\nFlow', 'Information\nArchitecture', 'Design\nSystem', 'Conversion\nPsychology', 'Mobile\nExperience', 'Accessibility\n& Trust'],
+    datasets: [
+      {
+        label: 'Critical',
+        data: [3, 1, 3, 2, 2, 2],
+        backgroundColor: '#D32F2F',
+        borderRadius: 3,
+      },
+      {
+        label: 'High',
+        data: [5, 2, 4, 0, 3, 2],
+        backgroundColor: '#E65100',
+        borderRadius: 3,
+      },
+      {
+        label: 'Medium',
+        data: [1, 0, 3, 1, 0, 0],
+        backgroundColor: '#F9A825',
+        borderRadius: 3,
+      }
+    ]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    scales: {
+      x: {
+        stacked: true,
+        grid: { display: false },
+        ticks: { color: '#555', font: { size: 11 } }
+      },
+      y: {
+        stacked: true,
+        grid: { color: 'rgba(0,0,0,0.05)' },
+        ticks: { color: '#555', font: { size: 11 }, stepSize: 2 }
+      }
+    },
+    plugins: {
+      legend: {
+        position: 'bottom',
+        labels: { color: '#555', font: { size: 12 }, padding: 16, boxWidth: 12, borderRadius: 3 }
+      }
+    }
+  }
+});
+</script>
+</body>
+</html>
