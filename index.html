@@ -202,6 +202,47 @@
   .cat-name { font-weight: 600; color: var(--foreground); }
   .cat-icon { margin-right: 8px; }
 
+  /* ── SCREENSHOT CAROUSEL ─────────────────────────────────── */
+  .carousel-bg { background: var(--deep-blue-800); padding: 64px 0; }
+  .carousel-inner { max-width: 1200px; margin: 0 auto; padding: 0 40px; }
+  .carousel-header { text-align: center; margin-bottom: 40px; }
+  .carousel-header .section-eyebrow { color: var(--yellow-500); }
+  .carousel-header h2 { color: var(--white); font-size: 28px; font-weight: 700; margin: 8px 0 12px; }
+  .carousel-header p { color: var(--grey-600); font-size: 15px; max-width: 560px; margin: 0 auto; }
+  .carousel-track-wrap { position: relative; overflow: hidden; border-radius: var(--radius-l); }
+  .carousel-track { display: flex; transition: transform 0.45s cubic-bezier(.4,0,.2,1); will-change: transform; }
+  .carousel-slide { min-width: 100%; position: relative; }
+  .carousel-slide img { width: 100%; display: block; border-radius: var(--radius-l); object-fit: cover; max-height: 520px; }
+  .carousel-slide-placeholder {
+    width: 100%; height: 420px; border-radius: var(--radius-l);
+    background: rgba(255,255,255,0.05); border: 2px dashed rgba(255,255,255,0.15);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    color: rgba(255,255,255,0.3); font-size: 14px; gap: 10px;
+  }
+  .carousel-slide-placeholder svg { opacity: 0.3; }
+  .slide-caption {
+    position: absolute; bottom: 0; left: 0; right: 0;
+    background: linear-gradient(transparent, rgba(0,15,30,0.85));
+    padding: 40px 28px 22px;
+    border-radius: 0 0 var(--radius-l) var(--radius-l);
+  }
+  .slide-caption-label { font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--yellow-500); margin-bottom: 4px; }
+  .slide-caption-title { font-size: 17px; font-weight: 700; color: var(--white); }
+  .carousel-controls { display: flex; align-items: center; justify-content: center; gap: 16px; margin-top: 24px; }
+  .carousel-btn {
+    width: 40px; height: 40px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.2);
+    background: rgba(255,255,255,0.07); color: var(--white); cursor: pointer;
+    display: flex; align-items: center; justify-content: center; font-size: 18px;
+    transition: background 0.2s, border-color 0.2s;
+  }
+  .carousel-btn:hover { background: rgba(255,255,255,0.15); border-color: rgba(255,255,255,0.4); }
+  .carousel-dots { display: flex; gap: 8px; }
+  .carousel-dot {
+    width: 8px; height: 8px; border-radius: 50%; background: rgba(255,255,255,0.25);
+    cursor: pointer; transition: background 0.2s, transform 0.2s;
+  }
+  .carousel-dot.active { background: var(--yellow-500); transform: scale(1.3); }
+
   /* ── FINDINGS DETAIL ──────────────────────────────────────── */
   .findings-detail-bg { background: var(--white); padding: 72px 0; }
   .findings-detail-inner { max-width: 1200px; margin: 0 auto; padding: 0 40px; }
@@ -435,6 +476,87 @@
       </div>
     </div>
 
+  </div>
+</div>
+
+<!-- SCREENSHOT CAROUSEL -->
+<div class="carousel-bg">
+  <div class="carousel-inner">
+    <div class="carousel-header">
+      <div class="section-eyebrow">Current Experience</div>
+      <h2>What we audited</h2>
+      <p>Screenshots of the live avis.com booking flow captured during the April 2026 audit.</p>
+    </div>
+    <div class="carousel-track-wrap">
+      <div class="carousel-track" id="carouselTrack">
+
+        <div class="carousel-slide">
+          <img src="avis-screen-1.png" alt="Vehicle listings page" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+          <div class="carousel-slide-placeholder" style="display:none">
+            <svg width="40" height="40" fill="none" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M3 9h18" stroke="currentColor" stroke-width="1.5"/></svg>
+            Save avis-screen-1.png to the repo
+          </div>
+          <div class="slide-caption">
+            <div class="slide-caption-label">Homepage</div>
+            <div class="slide-caption-title">Vehicle listings — no pricing visible before search</div>
+          </div>
+        </div>
+
+        <div class="carousel-slide">
+          <img src="avis-screen-2.png" alt="Booking widget" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+          <div class="carousel-slide-placeholder" style="display:none">
+            <svg width="40" height="40" fill="none" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M3 9h18" stroke="currentColor" stroke-width="1.5"/></svg>
+            Save avis-screen-2.png to the repo
+          </div>
+          <div class="slide-caption">
+            <div class="slide-caption-label">Search Widget</div>
+            <div class="slide-caption-title">Booking widget — Driver Age & Wizard Number add unnecessary friction</div>
+          </div>
+        </div>
+
+        <div class="carousel-slide">
+          <img src="avis-screen-3.png" alt="Time picker dropdown" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+          <div class="carousel-slide-placeholder" style="display:none">
+            <svg width="40" height="40" fill="none" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M3 9h18" stroke="currentColor" stroke-width="1.5"/></svg>
+            Save avis-screen-3.png to the repo
+          </div>
+          <div class="slide-caption">
+            <div class="slide-caption-label">Date & Time Picker</div>
+            <div class="slide-caption-title">Time picker dropdown — no validation against location hours</div>
+          </div>
+        </div>
+
+        <div class="carousel-slide">
+          <img src="avis-screen-4.png" alt="Vehicle selection grid" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+          <div class="carousel-slide-placeholder" style="display:none">
+            <svg width="40" height="40" fill="none" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M3 9h18" stroke="currentColor" stroke-width="1.5"/></svg>
+            Save avis-screen-4.png to the repo
+          </div>
+          <div class="slide-caption">
+            <div class="slide-caption-label">Vehicle Selection</div>
+            <div class="slide-caption-title">Results grid — inconsistent card design and photography treatment</div>
+          </div>
+        </div>
+
+        <div class="carousel-slide">
+          <img src="avis-screen-5.png" alt="Vehicle detail modal" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+          <div class="carousel-slide-placeholder" style="display:none">
+            <svg width="40" height="40" fill="none" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M3 9h18" stroke="currentColor" stroke-width="1.5"/></svg>
+            Save avis-screen-5.png to the repo
+          </div>
+          <div class="slide-caption">
+            <div class="slide-caption-label">Rate Selection</div>
+            <div class="slide-caption-title">Vehicle detail modal — rate comparison creates decision paralysis</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+    <div class="carousel-controls">
+      <button class="carousel-btn" id="carouselPrev">&#8592;</button>
+      <div class="carousel-dots" id="carouselDots"></div>
+      <button class="carousel-btn" id="carouselNext">&#8594;</button>
+    </div>
   </div>
 </div>
 
@@ -1311,6 +1433,48 @@ new Chart(barCtx, {
     }
   }
 });
+
+// ── CAROUSEL ──────────────────────────────────────────────────
+(function() {
+  const track = document.getElementById('carouselTrack');
+  const dotsWrap = document.getElementById('carouselDots');
+  const slides = track ? track.querySelectorAll('.carousel-slide') : [];
+  let current = 0;
+
+  if (!slides.length) return;
+
+  // Build dots
+  slides.forEach((_, i) => {
+    const d = document.createElement('div');
+    d.className = 'carousel-dot' + (i === 0 ? ' active' : '');
+    d.addEventListener('click', () => goTo(i));
+    dotsWrap.appendChild(d);
+  });
+
+  function goTo(n) {
+    current = (n + slides.length) % slides.length;
+    track.style.transform = `translateX(-${current * 100}%)`;
+    dotsWrap.querySelectorAll('.carousel-dot').forEach((d, i) =>
+      d.classList.toggle('active', i === current)
+    );
+  }
+
+  document.getElementById('carouselPrev').addEventListener('click', () => goTo(current - 1));
+  document.getElementById('carouselNext').addEventListener('click', () => goTo(current + 1));
+
+  // Keyboard navigation
+  document.addEventListener('keydown', e => {
+    if (e.key === 'ArrowLeft') goTo(current - 1);
+    if (e.key === 'ArrowRight') goTo(current + 1);
+  });
+
+  // Auto-advance every 5s
+  let timer = setInterval(() => goTo(current + 1), 5000);
+  track.closest('.carousel-bg').addEventListener('mouseenter', () => clearInterval(timer));
+  track.closest('.carousel-bg').addEventListener('mouseleave', () => {
+    timer = setInterval(() => goTo(current + 1), 5000);
+  });
+})();
 </script>
 </body>
 </html>
